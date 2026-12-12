@@ -1,54 +1,52 @@
-# Neural Evolution for Handwritten Digit Recognition
+# Neuroevolution for Handwritten Digit Recognition
 
-Hey there! Welcome to my project where I dive into recognizing handwritten digits using some cool neural network tricks. I’ve played around with three different ways to train the network, and I’m excited to share it with you!
+Training a neural network on **MNIST** with evolutionary algorithms instead of gradients, and comparing them with standard backpropagation. The project tests **Differential Evolution (DE)**, a hybrid of **DE and Genetic Algorithms (DE+GA)**, and **Backpropagation (BP)**.
 
-## What’s This About?
-This project is all about teaching a neural network to read handwritten digits (like 0-9) from the MNIST dataset. I’ve tried three approaches to make the network smarter:
-- **Differential Evolution (DE)**
-- **Differential Evolution + Genetic Algorithms (DE+GA)**
-- **Backpropagation (BP)**
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 
-Everything’s coded up in a Jupyter Notebook (`EA_Project.ipynb`) using Python, with a little help from NumPy, Matplotlib, and scikit-learn.
+## Approach
 
-## What You’ll Need
-To run this project, you’ll need:
-- Python 3 (any recent version should do).
-- Jupyter Notebook to open the `.ipynb` file.
-- A few Python libraries:
-  - `numpy` (for number crunching)
-  - `matplotlib` (for pretty plots)
-  - `scikit-learn` (for the MNIST dataset)
-  - `pandas` (for data handling)
+- **Network:** fully connected network with one hidden layer (128 ReLU units) and a softmax output. The forward pass for the evolutionary methods is implemented in NumPy.
+- **Differential Evolution:** each individual in the population is a full set of network weights; fitness is classification accuracy. Several variants were tested: mutation strategy (`rand/1`, `best/1`), population size (50 vs. 100), crossover type (binomial vs. exponential) and scaling factor F.
+- **DE + GA:** adds genetic-algorithm operators (tournament selection, mutation, fitness sharing) to DE to keep the population diverse and avoid early convergence.
+- **Backpropagation:** the same architecture trained in TensorFlow/Keras as a reference.
 
-Get them installed with:
+## Results
+
+| Method | Best test accuracy | Runtime |
+|---|---|---|
+| Differential Evolution | 55.6% | ~6.5 min |
+| DE + GA (low F, pop. 50, binomial) | 66.7% | ~13 min |
+| **Backpropagation** | **97.95%** | – |
+
+**Takeaways:**
+- Adding GA operators to DE improved accuracy by about 11 percentage points over the best pure-DE setup.
+- Gradient-free optimization struggles with the very large search space of network weights; backpropagation is far more accurate and efficient for this task.
+- Evolutionary methods are better suited to smaller search spaces, such as tuning hyperparameters or architectures.
+
+<p align="center">
+  <img src="Screenshots/DE+GA.png" alt="DE+GA results" width="600">
+</p>
+
+## Repository contents
+
+| File | Description |
+|---|---|
+| `EA_Project.ipynb` | Data loading, network implementation, DE, DE+GA and BP experiments, plots |
+| `Project_Documentation.pdf` | Full project report |
+| `Screenshots/` | Result plots |
+
+## How to run
+
 ```bash
-pip install numpy matplotlib scikit-learn pandas
+pip install numpy pandas matplotlib seaborn scikit-learn tensorflow
+jupyter notebook EA_Project.ipynb
 ```
 
-## The Data
-I’m using the **MNIST dataset**, which has 70,000 images of handwritten digits, each 28x28 pixels. It’s a classic dataset for machine learning, and scikit-learn makes it super easy to load.
+MNIST is downloaded automatically through Keras (`tensorflow.keras.datasets.mnist`).
 
-## How to Run It
-1. Grab the repo by cloning it or downloading `EA_Project.ipynb`.
-2. Make sure you’ve got all the libraries installed (see above).
-3. Run Jupyter Notebook:
-   ```bash
-   jupyter notebook EA_Project.ipynb
-   ```
-4. Run the cells one by one. You’ll see the code:
-   - Load and prep the MNIST data.
-   - Build and train the neural network with DE, DE+GA, and BP.
-   - Show off the results with some neat graphs and accuracy scores.
+## Tech stack
 
-## What’s Inside
-- **EA_Project.ipynb**: The heart of the project, with:
-  - Code to load and preprocess the MNIST dataset.
-  - A neural network built from scratch.
-  - The three optimization methods (DE, DE+GA, BP).
-  - Visualizations to compare how each method does.
-
-## What You’ll See
-The notebook spits out:
-- Accuracy scores for each training method.
-- Graphs showing how the network learns over time.
-- A side-by-side comparison of DE, DE+GA, and BP to see which one is better.
+Python · NumPy · TensorFlow/Keras · scikit-learn · Pandas · Matplotlib · Streamlit
